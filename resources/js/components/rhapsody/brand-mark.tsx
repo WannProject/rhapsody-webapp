@@ -19,7 +19,7 @@ export function BrandMark({ compact = false, className }: BrandMarkProps) {
                 aria-hidden="true"
             />
             {!compact && (
-                <span className="truncate font-['Montserrat'] text-[26px] leading-none font-extrabold tracking-tight">
+                <span className="font-display truncate text-[22px] leading-none font-bold tracking-tight">
                     RHAPSODY
                 </span>
             )}

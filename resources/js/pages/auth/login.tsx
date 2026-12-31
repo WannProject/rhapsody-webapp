@@ -1,13 +1,10 @@
 import { Form, Head } from '@inertiajs/react';
-import InputError from '@/components/input-error';
-import PasswordInput from '@/components/password-input';
+import { useState } from 'react';
 import TeamInvitationAlert from '@/components/team-invitation-alert';
 import TextLink from '@/components/text-link';
-import { Button } from '@/components/ui/button';
+import { ErrorBox, Field, Panel, RButton, RInput, Row } from '@/components/rhapsody/ui';
 import { Checkbox } from '@/components/ui/checkbox';
-import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Spinner } from '@/components/ui/spinner';
 /* @chisel-registration */
 import { register } from '@/routes';
 /* @end-chisel-registration */
@@ -27,178 +24,129 @@ const demoCredentials = {
     password: 'password',
 };
 
-export default function Login({
-    status,
-    canResetPassword,
-    teamInvitation,
-    adminCredentials,
-}: Props) {
+function CredentialsPanel({ title, email, password }: { title: string; email: string; password: string }) {
+    return (
+        <Panel className="text-[15px]">
+            <p className="font-semibold text-foreground">{title}</p>
+            <div className="mt-1">
+                <Row label="Email">
+                    <span className="font-mono">{email}</span>
+                </Row>
+                <Row label="Password" className="border-b-0">
+                    <span className="font-mono">{password}</span>
+                </Row>
+            </div>
+        </Panel>
+    );
+}
+
+export default function Login({ status, canResetPassword, teamInvitation, adminCredentials }: Props) {
+    const [showPassword, setShowPassword] = useState(false);
+
     return (
         <>
-            <Head title="Log in" />
+            <Head title="Masuk" />
 
-            {teamInvitation && (
-                <TeamInvitationAlert
-                    invitation={teamInvitation}
-                    action="Log in"
-                />
-            )}
+            {teamInvitation && <TeamInvitationAlert invitation={teamInvitation} action="Log in" />}
 
-            <Form
-                {...store.form()}
-                resetOnSuccess={['password']}
-                className="flex flex-col gap-6"
-            >
+            <Form {...store.form()} resetOnSuccess={['password']} className="flex flex-col gap-5">
                 {({ processing, errors }) => (
                     <>
-                        <div className="rounded-md border border-dashed border-border bg-muted/40 p-4 text-sm">
-                            <div className="font-medium text-foreground">
-                                Akun demo untuk mencoba aplikasi
-                            </div>
-                            <dl className="mt-3 grid gap-2 text-muted-foreground">
-                                <div className="flex items-center justify-between gap-3">
-                                    <dt>Email</dt>
-                                    <dd className="font-mono text-foreground">
-                                        {demoCredentials.email}
-                                    </dd>
-                                </div>
-                                <div className="flex items-center justify-between gap-3">
-                                    <dt>Password</dt>
-                                    <dd className="font-mono text-foreground">
-                                        {demoCredentials.password}
-                                    </dd>
-                                </div>
-                            </dl>
-                        </div>
+                        <CredentialsPanel
+                            title="Akun demo untuk mencoba aplikasi"
+                            email={demoCredentials.email}
+                            password={demoCredentials.password}
+                        />
 
                         {adminCredentials && (
-                            <div className="rounded-md border border-dashed border-border bg-muted/40 p-4 text-sm">
-                                <div className="font-medium text-foreground">
-                                    Akun admin untuk mengelola aplikasi
-                                </div>
-                                <dl className="mt-3 grid gap-2 text-muted-foreground">
-                                    <div className="flex items-center justify-between gap-3">
-                                        <dt>Email</dt>
-                                        <dd className="font-mono text-foreground">
-                                            {adminCredentials.email}
-                                        </dd>
-                                    </div>
-                                    <div className="flex items-center justify-between gap-3">
-                                        <dt>Password</dt>
-                                        <dd className="font-mono text-foreground">
-                                            {adminCredentials.password}
-                                        </dd>
-                                    </div>
-                                </dl>
-                            </div>
+                            <CredentialsPanel
+                                title="Akun admin untuk mengelola aplikasi"
+                                email={adminCredentials.email}
+                                password={adminCredentials.password}
+                            />
                         )}
 
-                        <div className="grid gap-6">
-                            <div className="grid gap-2">
-                                <Label
-                                    htmlFor="email"
-                                    className="text-xs font-bold tracking-[0.18em] text-muted-foreground uppercase"
-                                >
-                                    Email address
-                                </Label>
-                                <Input
-                                    id="email"
-                                    type="email"
-                                    name="email"
-                                    required
-                                    autoFocus
-                                    tabIndex={1}
-                                    autoComplete="email"
-                                    placeholder="email@example.com"
-                                />
-                                <InputError message={errors.email} />
-                            </div>
+                        <Field label="Email" htmlFor="email" error={errors.email}>
+                            <RInput
+                                id="email"
+                                type="email"
+                                name="email"
+                                required
+                                autoFocus
+                                tabIndex={1}
+                                autoComplete="email"
+                                placeholder="email@example.com"
+                            />
+                        </Field>
 
-                            <div className="grid gap-2">
-                                <div className="flex items-center">
-                                    <Label
-                                        htmlFor="password"
-                                        className="text-xs font-bold tracking-[0.18em] text-muted-foreground uppercase"
-                                    >
-                                        Password
-                                    </Label>
+                        <Field
+                            label={
+                                <span className="flex items-center justify-between">
+                                    Password
                                     {canResetPassword && (
-                                        <TextLink
-                                            href={request()}
-                                            className="ml-auto text-sm"
-                                            tabIndex={5}
-                                        >
-                                            Forgot password?
+                                        <TextLink href={request()} className="text-[15px] font-normal" tabIndex={5}>
+                                            Lupa password?
                                         </TextLink>
                                     )}
-                                </div>
-                                <PasswordInput
+                                </span>
+                            }
+                            htmlFor="password"
+                            error={errors.password}
+                        >
+                            <div className="relative">
+                                <RInput
                                     id="password"
                                     name="password"
+                                    type={showPassword ? 'text' : 'password'}
                                     required
                                     tabIndex={2}
                                     autoComplete="current-password"
                                     placeholder="Password"
+                                    className="pr-[76px]"
                                 />
-                                <InputError message={errors.password} />
-                            </div>
-
-                            <div className="flex items-center space-x-3">
-                                <Checkbox
-                                    id="remember"
-                                    name="remember"
-                                    tabIndex={3}
-                                />
-                                <Label
-                                    htmlFor="remember"
-                                    className="text-sm text-muted-foreground"
+                                <button
+                                    type="button"
+                                    onClick={() => setShowPassword((v) => !v)}
+                                    className="absolute right-1 top-[3px] h-11 px-2.5 text-[15px] font-semibold"
                                 >
-                                    Remember me
-                                </Label>
+                                    {showPassword ? 'Tutup' : 'Lihat'}
+                                </button>
                             </div>
+                        </Field>
 
-                            <Button
-                                type="submit"
-                                className="mt-4 w-full"
-                                tabIndex={4}
-                                disabled={processing}
-                                data-test="login-button"
-                            >
-                                {processing && <Spinner />}
-                                Log in
-                            </Button>
-                        </div>
+                        <label className="flex items-center gap-3">
+                            <Checkbox id="remember" name="remember" tabIndex={3} />
+                            <Label htmlFor="remember" className="text-[15px] text-muted-foreground">
+                                Ingat saya
+                            </Label>
+                        </label>
+
+                        <RButton type="submit" tabIndex={4} disabled={processing} data-test="login-button">
+                            {processing ? 'Memeriksa' : 'Masuk'}
+                        </RButton>
+
+                        {status && <ErrorBox className="border-success text-success">{status}</ErrorBox>}
 
                         {/* @chisel-registration */}
-                        <div className="text-center text-sm text-muted-foreground">
-                            Don't have an account?{' '}
+                        <p className="text-center text-[15px] text-muted-foreground">
+                            Belum punya akun?{' '}
                             <TextLink
-                                href={register({
-                                    query: {
-                                        invitation: teamInvitation?.code,
-                                    },
-                                })}
+                                href={register({ query: { invitation: teamInvitation?.code } })}
                                 data-test="register-link"
                                 tabIndex={5}
                             >
-                                Sign up
+                                Daftar
                             </TextLink>
-                        </div>
+                        </p>
                         {/* @end-chisel-registration */}
                     </>
                 )}
             </Form>
-
-            {status && (
-                <div className="mb-4 text-center text-sm font-medium text-green-600">
-                    {status}
-                </div>
-            )}
         </>
     );
 }
 
 Login.layout = {
-    title: 'Log in to your account',
-    description: 'Enter your email and password below to log in',
+    title: 'Masuk',
+    description: 'Untuk customer, admin, dan superadmin.',
 };
