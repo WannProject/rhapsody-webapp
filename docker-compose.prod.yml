@@ -47,6 +47,10 @@ services:
       context: .
       target: web
     restart: unless-stopped
+    ports:
+      # Origin untuk Cloudflare Tunnel: cloudflared (di host) -> http://127.0.0.1:8084.
+      # Hanya bind ke loopback, jadi nginx tidak terekspos langsung ke internet.
+      - "127.0.0.1:8084:80"
     depends_on:
       app:
         condition: service_started
@@ -92,8 +96,12 @@ services:
       mysql:
         condition: service_healthy
 
+  # Caddy hanya dibutuhkan kalau VPS meng-handle HTTPS sendiri (tanpa Cloudflare Tunnel).
+  # Dengan Cloudflare Tunnel, TLS sudah di edge Cloudflare, jadi service ini di-skip.
+  # Jalankan Caddy secara eksplisit: `docker compose ... --profile caddy up -d`.
   caddy:
     image: caddy:2-alpine
+    profiles: ["caddy"]
     restart: unless-stopped
     ports:
       - "80:80"
