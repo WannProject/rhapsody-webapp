@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap');
 
 @import 'tailwindcss';
 
@@ -11,19 +11,26 @@
 
 @theme {
     --font-sans:
-        'Inter', ui-sans-serif, system-ui, sans-serif,
+        'Figtree', ui-sans-serif, system-ui, sans-serif,
         'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
         'Noto Color Emoji';
 
-    --font-display: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Unbounded', 'Figtree', ui-sans-serif, system-ui, sans-serif;
 
-    --radius: 0.25rem;
-    --radius-lg: var(--radius);
-    --radius-md: calc(var(--radius) - 0.125rem);
-    --radius-sm: calc(var(--radius) - 0.25rem);
+    --radius: 0.75rem;
+    --radius-lg: 1.125rem;
+    --radius-md: var(--radius);
+    --radius-sm: 0.625rem;
 
     --color-background: var(--background);
     --color-foreground: var(--foreground);
+
+    --color-canvas: var(--canvas);
+    --color-chip: var(--chip);
+    --color-success: var(--success);
+    --color-success-foreground: var(--success-foreground);
+    --color-info: var(--info);
+    --color-info-foreground: var(--info-foreground);
 
     --color-card: var(--card);
     --color-card-foreground: var(--card-foreground);
@@ -68,37 +75,46 @@
 
 :root {
     --background: #ffffff;
-    --foreground: #131313;
-    --card: #f5f5f5;
-    --card-foreground: #131313;
+    --foreground: #222222;
+    --card: #f1f1ef;
+    --card-foreground: #222222;
     --popover: #ffffff;
-    --popover-foreground: #131313;
-    --primary: #131313;
+    --popover-foreground: #222222;
+    --primary: #222222;
     --primary-foreground: #ffffff;
-    --secondary: #e5e2e1;
-    --secondary-foreground: #1c1b1b;
-    --muted: #f5f5f5;
-    --muted-foreground: #656464;
-    --accent: #f5f5f5;
-    --accent-foreground: #131313;
-    --destructive: #ef4444;
+    --secondary: #e6e6e3;
+    --secondary-foreground: #222222;
+    --muted: #f1f1ef;
+    --muted-foreground: #5a5a58;
+    --accent: #f1f1ef;
+    --accent-foreground: #222222;
+    --destructive: #e5261f;
     --destructive-foreground: #ffffff;
-    --border: #e0e0e0;
-    --input: #e0e0e0;
-    --ring: #8e9192;
-    --chart-1: #5d5f5f;
-    --chart-2: #c8c6c5;
-    --chart-3: #e2e2e2;
-    --chart-4: #8e9192;
-    --chart-5: #c4c7c8;
-    --sidebar: #f5f5f5;
-    --sidebar-foreground: #131313;
-    --sidebar-primary: #131313;
+    --border: #dededb;
+    --input: #8a8a87;
+    --ring: #3eb8f9;
+
+    /* Prototype-specific semantic tokens */
+    --canvas: #dededb;
+    --chip: #e6e6e3;
+    --success: #32a23f;
+    --success-foreground: #ffffff;
+    --info: #3eb8f9;
+    --info-foreground: #222222;
+
+    --chart-1: #222222;
+    --chart-2: #5a5a58;
+    --chart-3: #8a8a87;
+    --chart-4: #b8b8b4;
+    --chart-5: #dededb;
+    --sidebar: #ffffff;
+    --sidebar-foreground: #222222;
+    --sidebar-primary: #222222;
     --sidebar-primary-foreground: #ffffff;
-    --sidebar-accent: #e5e2e1;
-    --sidebar-accent-foreground: #131313;
-    --sidebar-border: #e0e0e0;
-    --sidebar-ring: #8e9192;
+    --sidebar-accent: #f1f1ef;
+    --sidebar-accent-foreground: #222222;
+    --sidebar-border: #dededb;
+    --sidebar-ring: #3eb8f9;
 }
 
 .dark {
@@ -120,7 +136,14 @@
     --destructive-foreground: #690005;
     --border: #353535;
     --input: #353535;
-    --ring: #444748;
+    --ring: #3eb8f9;
+
+    --canvas: #0d0d0d;
+    --chip: #2a2a2a;
+    --success: #32a23f;
+    --success-foreground: #ffffff;
+    --info: #3eb8f9;
+    --info-foreground: #0d0d0d;
     --chart-1: #e2e2e2;
     --chart-2: #c8c6c5;
     --chart-3: #c4c7c8;
@@ -142,28 +165,34 @@
     }
 
     body {
-        @apply bg-background text-foreground;
-        font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+        @apply bg-canvas text-foreground;
+        font-family: 'Figtree', ui-sans-serif, system-ui, sans-serif;
         text-rendering: geometricPrecision;
-        font-variant-numeric: tabular-nums;
+        line-height: 1.45;
+    }
+
+    h1,
+    h2,
+    h3 {
+        line-height: 1.25;
     }
 
     ::selection {
-        background: #ffffff;
-        color: #131313;
+        background: #222222;
+        color: #ffffff;
     }
 
-    body::-webkit-scrollbar {
-        width: 10px;
+    :focus-visible {
+        outline: 3px solid var(--info);
+        outline-offset: 2px;
     }
+}
 
-    body::-webkit-scrollbar-track {
-        background: #101010;
-    }
-
-    body::-webkit-scrollbar-thumb {
-        background: #444748;
-        border: 2px solid #101010;
-        border-radius: 9999px;
+/* Display face for headings and emphasised numerals (prototype .u / h1). */
+@layer components {
+    .font-display {
+        font-family: 'Unbounded', 'Figtree', ui-sans-serif, system-ui, sans-serif;
+        font-weight: 700;
+        line-height: 1.25;
     }
 }

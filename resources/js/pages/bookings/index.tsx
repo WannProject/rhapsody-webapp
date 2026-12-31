@@ -24,6 +24,8 @@ import {
     SelectValue,
 } from '@/components/ui/select';
 import RhapsodyLayout from '@/layouts/rhapsody-layout';
+import { CustomerBookingWizard } from '@/pages/bookings/customer-wizard';
+import { CustomerOrders } from '@/pages/bookings/customer-orders';
 import type { Auth } from '@/types';
 
 type Slot = {
@@ -182,6 +184,37 @@ export default function BookingsPage() {
         : isAdmin
           ? 'Kelola jadwal studio dan blokir slot yang tidak tersedia.'
           : 'Pilih tanggal, jam, alat, lalu lanjutkan pembayaran.';
+
+    // Customer "Booking saya" history (prototype L.riwayat).
+    if (!isAdmin && isOrdersPage) {
+        return (
+            <>
+                <Head title={`RHAPSODY | ${title}`} />
+                <RhapsodyLayout showTopbar={false}>
+                    <CustomerOrders bookings={bookings} />
+                </RhapsodyLayout>
+            </>
+        );
+    }
+
+    // Customer booking flow = the prototype's stepped wizard (full-screen, own headers).
+    if (!isAdmin && !isOrdersPage) {
+        return (
+            <>
+                <Head title={`RHAPSODY | ${title}`} />
+                <RhapsodyLayout showTopbar={false}>
+                    <CustomerBookingWizard
+                        auth={auth}
+                        selectedDate={selectedDate}
+                        scheduleSlots={scheduleSlots}
+                        paymentMethods={paymentMethods}
+                        equipments={equipments}
+                        studio={props.studio}
+                    />
+                </RhapsodyLayout>
+            </>
+        );
+    }
 
     return (
         <>
