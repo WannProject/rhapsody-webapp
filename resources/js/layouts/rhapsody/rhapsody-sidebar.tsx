@@ -1,11 +1,11 @@
 import { Link, router, usePage } from '@inertiajs/react';
+import { LogOut } from 'lucide-react';
 import { BrandMark } from '@/components/rhapsody/brand-mark';
 import { Button } from '@/components/ui/button';
 import { useCurrentUrl } from '@/hooks/use-current-url';
 import { navItems } from '@/lib/rhapsody-data';
 import { UserRole } from '@/types/user-role';
 import type { Auth } from '@/types';
-import { LogOut } from 'lucide-react';
 
 export function RhapsodySidebar() {
     const { props } = usePage<{ auth: Auth }>();
@@ -69,8 +69,7 @@ export function RhapsodySidebar() {
                 })}
             </nav>
             {isAuth ? (
-                <div className="mt-auto grid gap-3">
-                    <SessionStatusCard />
+                <div className="mt-auto">
                     <Button
                         type="button"
                         variant="outline"
@@ -78,7 +77,7 @@ export function RhapsodySidebar() {
                         onClick={() => router.post('/logout')}
                     >
                         <LogOut className="size-4" />
-                        Logout
+                        Keluar
                     </Button>
                 </div>
             ) : null}
@@ -86,34 +85,18 @@ export function RhapsodySidebar() {
     );
 }
 
+const ROLE_LABEL: Record<string, string> = {
+    [UserRole.SuperAdmin]: 'Super Admin',
+    [UserRole.Admin]: 'Admin',
+    [UserRole.Customer]: 'Customer',
+};
+
 function AccountSummary({ name, role }: { name: string; role: string }) {
     return (
         <div className="mt-10 rounded-lg border border-border bg-muted p-4">
-            <p className="mt-2 font-display text-xl leading-snug font-bold text-primary">
-                {name}
-            </p>
-            {/* <p className="mt-1 text-sm font-semibold text-muted-foreground">
-                {role === UserRole.SuperAdmin
-                    ? 'Superadmin'
-                    : role === UserRole.Admin
-                      ? 'Admin'
-                      : 'Customer'}
-            </p> */}
-        </div>
-    );
-}
-
-function SessionStatusCard() {
-    return (
-        <div className="mt-auto rounded-lg border border-border p-4">
-            <p className="text-xs font-semibold tracking-[0.18em] text-muted-foreground uppercase">
-                Session Status
-            </p>
-            <div className="mt-4 h-2 rounded-full bg-muted">
-                <div className="h-full w-[72%] rounded-full bg-primary" />
-            </div>
-            <p className="mt-3 text-sm font-semibold text-primary">
-                72% studio utilization
+            <p className="font-display text-xl leading-snug font-bold text-primary">{name}</p>
+            <p className="mt-1 text-sm font-semibold text-muted-foreground">
+                {ROLE_LABEL[role] ?? 'Customer'}
             </p>
         </div>
     );

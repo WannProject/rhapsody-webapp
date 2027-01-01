@@ -13,7 +13,7 @@ export function CustomerHome({ auth }: CustomerHomeProps) {
     return (
         <Screen>
             <section className="flex flex-col items-center gap-6 bg-primary px-5 pb-10 pt-4 text-center text-primary-foreground">
-                <div className="flex w-full items-center justify-between">
+                <div className="flex w-full items-center justify-between lg:hidden">
                     <button
                         type="button"
                         onClick={() => router.post('/logout')}
