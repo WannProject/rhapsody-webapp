@@ -11,7 +11,8 @@ export function Isi({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
     return <div className={cn('flex flex-1 flex-col gap-3.5 p-5', className)} {...props} />;
 }
 
-/** Prototype `.bawah` — bottom-anchored action stack. */
+/** Prototype `.bawah` — action stack pinned to the bottom on phones (thumb reach);
+    on desktop it sits just below the content instead of leaving a tall gap. */
 export function Bawah({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-    return <div className={cn('mt-auto flex flex-col gap-2.5 pt-2', className)} {...props} />;
+    return <div className={cn('mt-auto flex flex-col gap-2.5 pt-2 lg:mt-8', className)} {...props} />;
 }
