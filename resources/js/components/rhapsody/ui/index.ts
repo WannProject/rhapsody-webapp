@@ -1,6 +1,7 @@
 export { Icon, type IconName } from './icon';
 export { RButton, rButton, type RButtonProps } from './button';
 export { RInput, RTextarea, RSelect, RLabel, Field } from './field';
+export { PasswordField } from './password-field';
 export { Card, Panel, Notice, ErrorBox } from './surface';
 export { Baris, Row } from './row';
 export { Pill, Chips } from './pill';

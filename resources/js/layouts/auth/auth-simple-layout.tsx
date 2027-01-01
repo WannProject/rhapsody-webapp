@@ -1,44 +1,63 @@
 import { Link } from '@inertiajs/react';
-import { ArrowLeft } from 'lucide-react';
-import { BrandMark } from '@/components/rhapsody/brand-mark';
 import { home } from '@/routes';
 import type { AuthLayoutProps } from '@/types';
 
-export default function AuthSimpleLayout({
-    children,
-    title,
-    description,
-}: AuthLayoutProps) {
+// Branded split auth shell: a dark brand panel on desktop, a clean centered form
+// on the right; on phones the panel collapses to a compact logo header.
+export default function AuthSimpleLayout({ children, title, description }: AuthLayoutProps) {
     return (
-        <div className="flex min-h-svh flex-col items-center justify-center gap-6 bg-background p-6 md:p-10">
-            <Link
-                href={home()}
-                className="absolute top-5 left-5 flex items-center gap-2 text-sm text-muted-foreground transition hover:text-primary md:top-8 md:left-8"
-            >
-                <ArrowLeft className="size-4" />
-                Back to Home
-            </Link>
-
-            <div className="w-full max-w-sm">
-                <div className="flex flex-col gap-8">
-                    <div className="flex flex-col items-center gap-4">
-                        <Link href={home()} className="flex flex-col items-center gap-2">
-                            <BrandMark />
-                            <span className="sr-only">{title}</span>
-                        </Link>
-
-                        <div className="space-y-2 text-center">
-                            <h1 className="font-display text-2xl font-bold text-primary">
-                                {title}
-                            </h1>
-                            <p className="text-sm text-muted-foreground">
-                                {description}
-                            </p>
-                        </div>
-                    </div>
-                    {children}
+        <div className="min-h-svh bg-background lg:grid lg:grid-cols-[1fr_1.1fr]">
+            <aside className="hidden flex-col justify-between bg-primary p-10 text-primary-foreground lg:flex">
+                <Link href={home()} className="w-fit">
+                    <img
+                        src="/images/logo-putih.png"
+                        alt="Rhapsody Music Studio"
+                        width={200}
+                        height={83}
+                        className="h-12 w-auto"
+                    />
+                </Link>
+                <div>
+                    <p className="font-display text-[30px] leading-tight">
+                        Studio rekaman, diatur dari satu tempat.
+                    </p>
+                    <p className="mt-4 max-w-sm text-primary-foreground/80">
+                        Pilih jadwal, alat, dan bayar online. Masuk untuk mulai booking atau
+                        mengelola studio.
+                    </p>
                 </div>
-            </div>
+                <p className="text-sm text-primary-foreground/60">
+                    © {new Date().getFullYear()} Rhapsody Music Studio
+                </p>
+            </aside>
+
+            <main className="flex min-h-svh flex-col justify-center p-6 md:p-10">
+                <div className="mx-auto w-full max-w-sm">
+                    <Link href={home()} className="mb-8 flex w-fit lg:hidden">
+                        <img
+                            src="/images/logo-gelap.png"
+                            alt="Rhapsody Music Studio"
+                            width={170}
+                            height={70}
+                            className="h-10 w-auto"
+                        />
+                    </Link>
+
+                    <div className="mb-6">
+                        <h1 className="font-display text-[28px] text-primary">{title}</h1>
+                        {description && <p className="mt-2 text-muted-foreground">{description}</p>}
+                    </div>
+
+                    {children}
+
+                    <Link
+                        href={home()}
+                        className="mt-8 inline-flex min-h-11 items-center text-[15px] text-muted-foreground hover:text-primary"
+                    >
+                        ← Kembali ke beranda
+                    </Link>
+                </div>
+            </main>
         </div>
     );
 }
