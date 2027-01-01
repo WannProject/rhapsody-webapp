@@ -1,10 +1,5 @@
 import { Form, Head } from '@inertiajs/react';
-import InputError from '@/components/input-error';
-import PasswordInput from '@/components/password-input';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Spinner } from '@/components/ui/spinner';
+import { Field, PasswordField, RButton, RInput } from '@/components/rhapsody/ui';
 import { update } from '@/routes/password';
 
 type Props = {
@@ -13,7 +8,7 @@ type Props = {
     passwordRules: string;
 };
 
-export default function ResetPassword({ token, email, passwordRules }: Props) {
+export default function ResetPassword({ token, email }: Props) {
     return (
         <>
             <Head title="Reset password" />
@@ -22,68 +17,40 @@ export default function ResetPassword({ token, email, passwordRules }: Props) {
                 {...update.form()}
                 transform={(data) => ({ ...data, token, email })}
                 resetOnSuccess={['password', 'password_confirmation']}
+                className="flex flex-col gap-5"
             >
                 {({ processing, errors }) => (
-                    <div className="grid gap-6">
-                        <div className="grid gap-2">
-                            <Label htmlFor="email" className="text-xs font-bold tracking-[0.18em] text-muted-foreground uppercase">Email</Label>
-                            <Input
+                    <>
+                        <Field label="Email" htmlFor="email" error={errors.email}>
+                            <RInput
                                 id="email"
                                 type="email"
                                 name="email"
                                 autoComplete="email"
                                 value={email}
-                                className="mt-1 block w-full"
                                 readOnly
+                                className="bg-muted"
                             />
-                            <InputError
-                                message={errors.email}
-                                className="mt-2"
-                            />
-                        </div>
+                        </Field>
 
-                        <div className="grid gap-2">
-                            <Label htmlFor="password" className="text-xs font-bold tracking-[0.18em] text-muted-foreground uppercase">Password</Label>
-                            <PasswordInput
-                                id="password"
-                                name="password"
-                                autoComplete="new-password"
-                                className="mt-1 block w-full"
-                                autoFocus
-                                placeholder="Password"
-                                passwordrules={passwordRules}
-                            />
-                            <InputError message={errors.password} />
-                        </div>
+                        <PasswordField
+                            id="password"
+                            label="Password baru"
+                            autoComplete="new-password"
+                            autoFocus
+                            error={errors.password}
+                        />
+                        <PasswordField
+                            id="password_confirmation"
+                            label="Konfirmasi password"
+                            autoComplete="new-password"
+                            error={errors.password_confirmation}
+                        />
 
-                        <div className="grid gap-2">
-                            <Label htmlFor="password_confirmation" className="text-xs font-bold tracking-[0.18em] text-muted-foreground uppercase">
-                                Confirm password
-                            </Label>
-                            <PasswordInput
-                                id="password_confirmation"
-                                name="password_confirmation"
-                                autoComplete="new-password"
-                                className="mt-1 block w-full"
-                                placeholder="Confirm password"
-                                passwordrules={passwordRules}
-                            />
-                            <InputError
-                                message={errors.password_confirmation}
-                                className="mt-2"
-                            />
-                        </div>
-
-                        <Button
-                            type="submit"
-                            className="mt-4 w-full"
-                            disabled={processing}
-                            data-test="reset-password-button"
-                        >
-                            {processing && <Spinner />}
-                            Reset password
-                        </Button>
-                    </div>
+                        <RButton type="submit" disabled={processing} data-test="reset-password-button">
+                            {processing ? 'Menyimpan' : 'Reset password'}
+                        </RButton>
+                    </>
                 )}
             </Form>
         </>
@@ -92,5 +59,5 @@ export default function ResetPassword({ token, email, passwordRules }: Props) {
 
 ResetPassword.layout = {
     title: 'Reset password',
-    description: 'Please enter your new password below',
+    description: 'Masukkan password baru Anda.',
 };
