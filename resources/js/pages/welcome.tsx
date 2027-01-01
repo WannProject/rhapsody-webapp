@@ -68,7 +68,7 @@ export default function Welcome() {
         <>
             <Head title="RHAPSODY | Beranda" />
             <RhapsodyLayout showTopbar={false}>
-                <CustomerHome auth={props.auth} />
+                <CustomerHome auth={props.auth} bookings={props.bookings ?? []} />
             </RhapsodyLayout>
         </>
     );
