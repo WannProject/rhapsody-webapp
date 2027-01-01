@@ -14,9 +14,10 @@ export default function RhapsodyLayout({ children, showTopbar = true }: Rhapsody
             <div className="mx-auto flex min-h-screen w-full max-w-[1440px]">
                 <RhapsodySidebar />
 
-                {/* Prototype phone frame: a centered white column on the canvas. */}
+                {/* Content reflows: full-width phone column on mobile, a comfortable
+                    centered reading column beside the sidebar on desktop. */}
                 <div className="flex min-w-0 flex-1 flex-col items-center">
-                    <div className="flex min-h-screen w-full max-w-[480px] flex-col bg-background lg:border-x lg:border-border">
+                    <div className="flex min-h-screen w-full max-w-[600px] flex-col bg-background md:max-w-[680px] lg:max-w-[760px] lg:border-x lg:border-border">
                         {showTopbar && <RhapsodyTopbar />}
 
                         <main className="flex flex-1 flex-col pb-24 lg:pb-0">{children}</main>

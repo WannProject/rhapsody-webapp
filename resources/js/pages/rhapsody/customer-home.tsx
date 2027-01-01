@@ -6,61 +6,49 @@ type CustomerHomeProps = {
     auth: Auth;
 };
 
-// Prototype `L.beranda` — hero + ads carousel + floating "Booking sekarang" CTA.
+// Signed-in customer home: greeting + the two things they came to do.
 export function CustomerHome({ auth }: CustomerHomeProps) {
-    const isAuth = !!auth.user;
+    const firstName = auth.user?.name?.split(' ')[0] ?? '';
 
     return (
         <Screen>
-            <section className="flex flex-col items-center gap-6 bg-primary px-5 pb-8 pt-2.5 text-primary-foreground">
+            <section className="flex flex-col items-center gap-6 bg-primary px-5 pb-10 pt-4 text-center text-primary-foreground">
                 <div className="flex w-full items-center justify-between">
-                    {isAuth ? (
-                        <button
-                            type="button"
-                            onClick={() => router.post('/logout')}
-                            className="min-h-11 font-semibold underline underline-offset-4"
-                        >
-                            Keluar
-                        </button>
-                    ) : (
-                        <Link href="/login" className="min-h-11 font-semibold underline underline-offset-4">
-                            Masuk
-                        </Link>
-                    )}
-                    {isAuth && (
-                        <Link href="/orders" className="min-h-11 font-semibold underline underline-offset-4">
-                            Booking saya
-                        </Link>
-                    )}
+                    <button
+                        type="button"
+                        onClick={() => router.post('/logout')}
+                        className="min-h-11 font-semibold underline underline-offset-4"
+                    >
+                        Keluar
+                    </button>
+                    <Link href="/orders" className="min-h-11 font-semibold underline underline-offset-4">
+                        Booking saya
+                    </Link>
                 </div>
 
                 <img
                     src="/images/logo-putih.png"
                     alt="Rhapsody Music Studio"
-                    className="w-[300px] max-w-[84%]"
+                    width={280}
+                    height={116}
+                    fetchPriority="high"
+                    className="w-[260px] max-w-[80%]"
                 />
-                <h1 className="font-display text-[30px]">Booking studio</h1>
+                <div>
+                    <h1 className="font-display text-[26px]">Halo, {firstName}</h1>
+                    <p className="mt-2 text-primary-foreground/80">Mau rekaman kapan?</p>
+                </div>
             </section>
 
-            <div className="flex flex-1 flex-col gap-3.5 p-5">
-                {/* Ads carousel — UI stub until the banner backend exists (Phase 2). */}
-                <section aria-label="Iklan">
-                    <div className="overflow-hidden rounded-2xl">
-                        <div className="flex aspect-[350/188] items-end bg-muted p-[22px] text-foreground">
-                            <span className="font-display max-w-[250px] text-[21px]">
-                                Pasang iklan Anda di sini
-                            </span>
-                        </div>
-                    </div>
-                </section>
-            </div>
-
-            <div className="sticky bottom-0 mt-auto px-5 pb-5 pt-2.5">
-                <RButton
-                    asChild
-                    className="min-h-[58px] text-[18px] shadow-[0_10px_26px_rgba(0,0,0,0.34)]"
-                >
-                    <Link href={isAuth ? '/bookings' : '/login'}>Booking sekarang</Link>
+            <div className="flex flex-1 flex-col gap-3 p-5">
+                <RButton asChild>
+                    <Link href="/bookings">Booking sekarang</Link>
+                </RButton>
+                <RButton asChild variant="ghost">
+                    <Link href="/schedule">Lihat jadwal studio</Link>
+                </RButton>
+                <RButton asChild variant="text">
+                    <Link href="/orders">Lihat booking saya</Link>
                 </RButton>
             </div>
         </Screen>
