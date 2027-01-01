@@ -52,8 +52,13 @@ type Studio = {
 
 type Step = 'layanan' | 'jadwal' | 'alat' | 'data' | 'bayar';
 
-// Services are a presentation-only concept (no backend field) — recorded into notes.
-const LAYANAN = ['Booking studio', 'Live recording audio', 'Recording', 'Production music'];
+// Services are a presentation-only concept (no backend field), recorded into notes.
+const LAYANAN = [
+    { name: 'Booking studio', desc: 'Sewa ruang per jam untuk latihan atau rekaman mandiri.' },
+    { name: 'Live recording', desc: 'Satu band main bareng, direkam dalam satu sesi.' },
+    { name: 'Recording', desc: 'Rekam per track untuk hasil yang lebih rapi.' },
+    { name: 'Production music', desc: 'Dari aransemen sampai mixing bareng tim studio.' },
+];
 
 export function CustomerBookingWizard({
     auth,
@@ -159,19 +164,19 @@ export function CustomerBookingWizard({
                 <ScreenHeader title="Pilih layanan" onBack={() => router.visit('/')} />
                 <Isi>
                     <h2 className="font-display text-[22px]">Mau pakai layanan apa?</h2>
-                    <div className="grid grid-cols-2 gap-3">
-                        {LAYANAN.map((name) => (
+                    <div className="grid gap-3 sm:grid-cols-2">
+                        {LAYANAN.map((s) => (
                             <button
-                                key={name}
+                                key={s.name}
                                 type="button"
                                 onClick={() => {
-                                    setService(name);
+                                    setService(s.name);
                                     setStep('jadwal');
                                 }}
-                                className="flex aspect-square flex-col justify-between rounded-[20px] bg-primary p-[18px] text-left text-[18px] font-bold leading-tight text-primary-foreground"
+                                className="flex flex-col gap-1 rounded-[18px] border-[1.5px] border-border bg-background p-5 text-left transition-colors hover:border-primary"
                             >
-                                <Icon name="studio" size={44} className="stroke-[2.5]" />
-                                {name}
+                                <span className="font-display text-[18px]">{s.name}</span>
+                                <span className="text-[15px] text-muted-foreground">{s.desc}</span>
                             </button>
                         ))}
                     </div>
@@ -224,7 +229,7 @@ export function CustomerBookingWizard({
                                     disabled={past}
                                     pressed={date === selectedDate}
                                     onClick={() => goToDate(date)}
-                                    className="min-h-[64px] flex-col gap-0 bg-muted"
+                                    className="flex min-h-[64px] flex-col items-center justify-center gap-0 bg-muted"
                                 >
                                     <span className="text-[13px] font-medium">{HARI_PENDEK[dow]}</span>
                                     <span className="text-[19px] font-bold">{Number(date.slice(8))}</span>
@@ -248,7 +253,7 @@ export function CustomerBookingWizard({
                                     disabled={!slot.available}
                                     pressed={chosen}
                                     onClick={() => setSelectedTime(slot.time)}
-                                    className="min-h-[60px] flex-col gap-0 border-primary text-[17px] disabled:border-muted disabled:bg-muted disabled:text-muted-foreground"
+                                    className="flex min-h-[60px] flex-col items-center justify-center gap-0 border-primary text-[17px] disabled:border-muted disabled:bg-muted disabled:text-muted-foreground"
                                 >
                                     {slot.time}
                                     <span className="text-[14px] font-medium">
